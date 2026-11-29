@@ -1,0 +1,48 @@
+
+# Terraformのダウンロードファイル
+.terraform/
+
+# Terraformの状態管理ファイル
+*.tfstate
+*.tfstate.*
+
+# 機密情報を含む可能性がある変数ファイル
+*.tfvars
+*.tfvars.json
+
+# 実行計画やクラッシュログ
+*.tfplan
+crash.log
+crash.*.log
+
+# ローカル設定
+.terraformrc
+terraform.rc
+*.tfbackend
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# 証明書・秘密鍵関連
+*.key
+*.pem
+*.crt
+*.csr
+*.p12
+*.pfx
+*.ovpn
+*.srl
+
+# 環境変数・AWS認証情報
+.env
+.env.*
+.aws/
+credentials
+
+# ローカルエディタ設定
+.obsidian/
+.vscode/
+
+# その他のTerraform実行計画
+tfplan
