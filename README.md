@@ -127,6 +127,7 @@ ECSのdesired_countおよびAuto Scalingのmin_capacityを0に設定していま
 
 ## 9. リポジトリ構成
 
+```text
 Shipyard-Connect/
 ├── docs/
 │   ├── 要件定義書
@@ -158,6 +159,7 @@ Shipyard-Connect/
 │   └── autoscaling.tf
 ├── .gitignore
 └── README.md
+```
 
 ## 10. Terraform実行方法
 
