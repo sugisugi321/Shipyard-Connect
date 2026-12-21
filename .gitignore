@@ -46,3 +46,16 @@ credentials
 
 # その他のTerraform実行計画
 tfplan
+
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Application secrets
+app/.env
+app/.env.*
+app/**/*.pem
+app/**/*.key
+
