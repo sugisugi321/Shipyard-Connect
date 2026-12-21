@@ -35,7 +35,7 @@ resource "aws_ecs_task_definition" "app" {
   container_definitions = jsonencode([
     {
       name      = "app"
-      image     = "${aws_ecr_repository.app.repository_url}:v1"
+      image     = "${aws_ecr_repository.app.repository_url}:${var.app_image_tag}"
       essential = true
 
       portMappings = [
@@ -68,7 +68,7 @@ resource "aws_ecs_service" "app" {
   name            = "shipyard-dev-service"
   cluster         = aws_ecs_cluster.main.id
   task_definition = aws_ecs_task_definition.app.arn
-  desired_count   = 0
+  desired_count   = var.app_min_tasks
   launch_type     = "FARGATE"
 
   lifecycle {
@@ -113,3 +113,5 @@ resource "aws_ecs_service" "app" {
     Name = "shipyard-dev-service"
   }
 }
+
+

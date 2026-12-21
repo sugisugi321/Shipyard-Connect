@@ -1,8 +1,8 @@
 # ECS Auto Scaling Target
 
 resource "aws_appautoscaling_target" "ecs" {
-  max_capacity       = 2
-  min_capacity       = 0
+  max_capacity       = var.app_max_tasks
+  min_capacity       = var.app_min_tasks
   resource_id        = "service/${aws_ecs_cluster.main.name}/${aws_ecs_service.app.name}"
   scalable_dimension = "ecs:service:DesiredCount"
   service_namespace  = "ecs"
@@ -29,3 +29,5 @@ resource "aws_appautoscaling_policy" "ecs_cpu" {
     scale_out_cooldown = 60
   }
 }
+
+
